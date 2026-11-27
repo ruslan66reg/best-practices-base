@@ -1,0 +1,23 @@
+{
+  "color": {
+    "brand": { "navy": "#0B2A5B", "blue": "#1F5FBF", "blueHover": "#3B7BE0", "light": "#EEF3FB" },
+    "neutral": { "text": "#1C2433", "muted": "#6B7689", "line": "#D6DFEC", "bg": "#F5F7FB", "white": "#FFFFFF" },
+    "metric": { "good": "#1E9E5A", "goodBg": "#E3F6EC", "bad": "#D23C3C", "badBg": "#FDE8E8", "neutral": "#8A94A6", "neutralBg": "#EEF0F4" },
+    "status": {
+      "draft": { "fg": "#4A5568", "bg": "#EEF0F4" },
+      "review": { "fg": "#A16207", "bg": "#FFF4D6" },
+      "rework": { "fg": "#D23C3C", "bg": "#FDE8E8" },
+      "published": { "fg": "#1E9E5A", "bg": "#E3F6EC" }
+    },
+    "slide": { "header": "#0B2A5B", "barBefore": "#B8C2D3", "barAfter": "#1F5FBF" }
+  },
+  "font": {
+    "family": "Inter, 'Segoe UI', Roboto, Arial, sans-serif",
+    "slideFamily": "Arial",
+    "size": { "xs": 12, "sm": 13, "base": 15, "lg": 17, "xl": 22, "hero": 26, "kpi": 28 },
+    "weight": { "regular": 400, "semibold": 600, "bold": 700, "black": 800 }
+  },
+  "radius": { "sm": 6, "md": 10, "lg": 14 },
+  "space": { "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24 },
+  "shadow": { "card": "0 6px 22px rgba(11,42,91,.12)" }
+}

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>База стандартов и лучших практик — прототип</title>
+<style>
+:root{--navy:#0b2a5b;--blue:#1f5fbf;--blue2:#3b7be0;--light:#eef3fb;--line:#d6dfec;--text:#1c2433;--muted:#6b7689;--good:#1e9e5a;--bad:#d23c3c;--neu:#8a94a6;--bg:#f5f7fb;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{background:#fff;color:var(--navy);font-weight:800;border-radius:8px;padding:6px 9px;letter-spacing:.5px}
+.brand b{font-size:14px}.brand small{display:block;opacity:.7;font-size:12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+.tab{background:transparent;border:0;color:#cfdaf0;padding:7px 10px;font-size:14px;border-radius:8px;cursor:pointer;font:inherit}
+.tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab.on{background:#fff;color:var(--navy);font-weight:600}
+.tab .cnt{background:var(--bad);color:#fff;border-radius:10px;padding:0 6px;font-size:12px;margin-left:4px}
+.role{font-size:13px;opacity:.95;white-space:nowrap}
+.role select{margin-left:6px;padding:6px 8px;border-radius:8px;border:0;font:inherit}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h2{margin:0 0 4px;font-size:22px}h3{margin:18px 0 8px;font-size:17px}
+.muted{color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:30px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--blue2)}.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}.btn.danger{background:var(--bad)}
+.link{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;padding:2px 4px;text-decoration:underline}
+a{color:var(--blue)}
+.hero{background:linear-gradient(120deg,var(--navy),#16438f);color:#fff;border-radius:14px;padding:26px 28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0;opacity:.85;max-width:560px}
+.stats{display:flex;gap:26px}.stat b{display:block;font-size:28px}.stat span{opacity:.75;font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.toolbar input,.toolbar select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.toolbar input{flex:1;min-width:240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.tile:hover{box-shadow:0 6px 22px rgba(11,42,91,.12);transform:translateY(-2px)}
+.tb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tile h3{margin:2px 0 0;font-size:16px}.flow{margin:0;color:var(--muted);font-size:13px}
+.thumb{height:130px}
+.ph,.noimg{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--muted);font-size:13px}
+.ph{background:linear-gradient(135deg,#dfe8f7,#c7d6ef)}.noimg{background:repeating-linear-gradient(45deg,#f1f3f7,#f1f3f7 10px,#e8ecf2 10px,#e8ecf2 20px)}
+.photo{background-size:cover;background-position:center}
+.badge{display:inline-block;background:var(--light);color:var(--blue);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:4px}
+.badge.conf{background:#fff1e6;color:#b45309}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border-radius:20px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.good{background:#e3f6ec;color:var(--good)}.chip.bad{background:#fde8e8;color:var(--bad)}.chip.neu{background:#eef0f4;color:var(--neu)}
+.mult{margin-top:auto;font-weight:800;color:var(--blue);font-size:20px}.mult small{font-weight:500;font-size:12px;color:var(--muted)}
+.st{border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-draft{background:#eef0f4;color:#4a5568}.st-review{background:#fff4d6;color:#a16207}.st-rework{background:#fde8e8;color:var(--bad)}.st-published{background:#e3f6ec;color:var(--good)}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
+.hidden{display:none!important}
+.modal-box{background:#fff;border-radius:14px;max-width:1000px;width:100%;padding:24px;position:relative}
+.x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--muted)}
+.mhead{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.seg{display:flex;gap:4px;background:var(--light);padding:4px;border-radius:9px;width:max-content}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:7px;cursor:pointer;font:inherit}.seg button.on{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.detail{display:grid;grid-template-columns:320px 1fr;gap:20px}.dimg{height:210px;border-radius:10px}
+dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:6px 12px}dt{color:var(--muted)}dd{margin:0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-weight:600;font-size:13px}.nowrap{white-space:nowrap}
+.lock{background:var(--light);border:1px dashed #a9bde0;border-radius:10px;padding:18px;text-align:center;margin-top:16px}
+.closed{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+.files{display:flex;flex-direction:column;gap:4px}.file{display:flex;gap:8px;align-items:center;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hist{font-size:13px;color:var(--muted);margin:0;padding-left:18px}
+.note{border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}.note.warn{background:#fff4d6}.note.err{background:#fde8e8;color:#8a1c1c}.note.info{background:var(--light)}
+.editor{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.sticky{position:sticky;top:76px}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.fg label{font-size:13px;font-weight:600}.fg small{font-weight:400;color:var(--muted)}
+.fg input,.fg select,.fg textarea,.mt input,.mt select,.modact textarea,.pf input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;width:100%;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chk{justify-content:flex-end}.chk label{font-weight:400;display:flex;gap:6px;align-items:center}
+.chk input{width:auto}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tchk{display:flex;gap:5px;align-items:center;background:var(--light);padding:4px 9px;border-radius:16px;font-size:13px;font-weight:400!important;cursor:pointer}
+.tchk input{width:auto}
+.hint{font-size:13px;color:var(--muted);margin:0 0 8px}
+.mt{width:100%;border-collapse:collapse;font-size:13px}.mt th{text-align:left;color:var(--muted);font-weight:600;padding:4px}.mt td{padding:3px}
+#mrows{overflow-x:auto}.mt input{padding:6px 7px}.mt input[data-f=name]{min-width:150px}.mt .n{width:72px}.mt .s{width:78px}.mt select{min-width:104px}.mt input[type=radio]{width:auto}
+.calc{min-width:110px}.w{color:#b45309;font-size:11px}
+.mod{margin-bottom:14px}.modh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.modh .chips{max-width:50%;justify-content:flex-end}.modh h3{margin:6px 0 2px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;font-size:13px}.ck.ok{color:var(--good)}.ck.bad{color:#b45309}
+.modact{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.cm{font-size:12px;color:var(--bad);margin-top:3px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font-size:13px;font-weight:600}
+.pcard input{align-self:flex-start}
+.matrix td,.matrix th{text-align:center}.matrix td:first-child,.matrix th:first-child{text-align:left}
+.yes{color:var(--good);font-weight:800}.no{color:#c3c9d4}
+.flowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.arrow{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:90vw;font-size:14px}
+#toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+
+/* ---- слайд в шаблоне заказчика ---- */
+.slide{container-type:inline-size;width:100%;aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.s-in{font-size:1.45cqw;height:100%;display:flex;flex-direction:column;color:#222}
+.s-head{background:var(--navy);color:#fff;font-weight:700;font-size:1.45em;padding:.45em 1.1em;display:flex;justify-content:space-between}
+.s-logo{font-weight:800;letter-spacing:.05em}
+.s-meta{display:grid;grid-template-columns:1fr 2fr;gap:1em;padding:.6em 1.6em;border-bottom:1px solid #d6dfec;font-size:.95em}
+.s-meta b{color:var(--blue);margin-right:.4em}
+.s-body{flex:1;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:1.2em;padding:.7em 1.6em;min-height:0}
+.s-col h5{margin:0 0 .4em;color:var(--navy);font-size:1em}
+.s-col p{margin:0 0 .5em;font-size:.85em}
+.s-col ol{margin:0;padding-left:1.2em;font-size:.8em}.s-col li{margin-bottom:.25em}
+.s-img{height:8.5em;border-radius:.3em;font-size:.75em}
+.s-mult{font-size:2.3em;font-weight:800;color:var(--blue);margin-top:.15em}
+.s-m{margin-bottom:.5em}.s-mn{font-size:.78em;font-weight:700}.s-na{font-size:.7em;color:var(--neu)}
+.s-bars{display:flex;align-items:flex-end;gap:.6em;height:4.6em}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:3.2em}
+.b{width:100%;border-radius:.15em .15em 0 0}.b0{background:#b8c2d3}.b1{background:var(--blue)}
+.bv{font-size:.62em;margin-bottom:.1em;white-space:nowrap}.bl{font-size:.6em;color:var(--neu)}
+.pct{font-weight:800;font-size:.9em;align-self:center}.pct.good,.arr.good{color:var(--good)}.pct.bad,.arr.bad{color:var(--bad)}.pct.neu,.arr.neu{color:var(--neu)}
+.s-foot{font-size:.65em;color:var(--neu);padding:.3em 1.6em .6em}
+#printArea{display:none}
+@media print{
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block}
+ .pslide{page-break-after:always;width:100%}
+ .slide{border:0;border-radius:0}
+ @page{size:A4 landscape;margin:8mm}
+}
+@media (max-width:860px){.editor,.detail,.two{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.sticky{position:static}}
+</style>
+<script async src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">БП</div><div><b>База стандартов и лучших практик</b><small>Прототип · демо-данные</small></div></div>
+  <nav id="tabs"></nav>
+  <label class="role">Роль:<select id="role">
+    <option value="guest">Гость</option><option value="partner">Партнёр (предприятие)</option>
+    <option value="author">Автор</option><option value="admin">Администратор</option>
+  </select></label>
+</header>
+<main id="view"></main>
+<footer>Прототип модуля «База стандартов и лучших практик» · данные хранятся только в этом браузере · <button class="link" data-act="reset">сбросить демо-данные</button></footer>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="x" data-act="close">×</button><div id="modalBody"></div></div></div>
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script>
+/* ================== справочники ================== */
+const KEY='bp_proto_v1', ME='Вы (автор)';
+const INDUSTRIES=['Металлообработка','Строительные материалы','Машиностроение','Пищевая промышленность','Деревообработка','Химическая промышленность','ОПК'];
+const TOOLS=['5S','Стандартизированная работа','SMED','Картирование потока','Канбан','TPM','Визуальный менеджмент','Почасовой анализ','Кайдзен'];
+const ROLES={guest:'Гость',partner:'Партнёр',author:'Автор',admin:'Администратор'};
+const STATUS={draft:'Черновик',review:'На модерации',rework:'На доработке',published:'Опубликовано'};
+const TABS=[
+ {id:'catalog',name:'Каталог',roles:['guest','partner','author','admin']},
+ {id:'mine',name:'Мои карточки',roles:['author']},
+ {id:'edit',name:'+ Карточка',roles:['author','admin']},
+ {id:'moder',name:'Модерация',roles:['admin']},
+ {id:'partners',name:'Партнёры',roles:['admin']},
+ {id:'portfolio',name:'Портфель',roles:['author','admin']},
+ {id:'rights',name:'Как устроено',roles:['guest','partner','author','admin']}
+];
+const M=(name,unit,before,after,dir,key)=>({name,unit,before,after,dir,key:!!key});
+
+function seed(){return {role:'guest',tab:'catalog',seq:100,draft:null,f:{q:'',ind:'',tool:''},pf:{ind:'',year:'',sel:{}},
+partners:[
+ {org:'АО «Завод металлоконструкций»',inn:'66XXXXXXXX',email:'lean@zmk.example',status:'approved',date:'12.11.2026'},
+ {org:'ООО «Стекло-Профиль»',inn:'66XXXXXXXX',email:'pp@steklo.example',status:'pending',date:'18.11.2026'}],
+cards:[
+ {id:'c1',title:'Оптимизация производства систем микроклимата',industry:'Металлообработка',company:'Предприятие строительных металлоконструкций',confidential:false,
+  flow:'Изготовление систем микроклимата',year:2024,image:'placeholder',status:'published',author:'Иванов И. (РП)',updated:'05.03.2025',
+  result:'Достигнуты целевые показатели по всем показателям пилотного потока.',
+  activities:['Разработан и реализован план мероприятий по достижению целевых показателей потока','Внедрены инструменты бережливого производства: стандартизированная работа, почасовой анализ, 5S','Сформирован проектный офис и назначен его руководитель','Утверждён план тиражирования на 2,5 года','Подготовлены и сертифицированы внутренние тренеры'],
+  tools:['Стандартизированная работа','Почасовой анализ','5S'],
+  metrics:[M('Выработка','шт./чел. в смену',7,8.02,'up',1),M('Запасы в потоке','шт.',6,2,'down'),M('Время протекания процесса','мин',69863,61697,'down')],
+  files:[{name:'Карта потока_было-стало.pdf'},{name:'Стандарт операции_сборка.docx'}],history:[{t:'05.03.2025',who:'Администратор',text:'Опубликовано'}]},
+ {id:'c2',title:'Поток изготовления СПК из алюминиевого профиля',industry:'Строительные материалы',company:'Стекольная компания',confidential:false,
+  flow:'Изготовление окон из алюминиевого профиля',year:2023,image:'placeholder',status:'published',author:'Петрова А. (РП)',updated:'14.11.2024',
+  result:'Сокращено время выполнения заказа и объём незавершённого производства.',
+  activities:['Картирование потока создания ценности','Быстрая переналадка оборудования резки профиля (SMED)','Внедрена система канбан для фурнитуры','Организованы рабочие места по 5S'],
+  tools:['Картирование потока','SMED','Канбан','5S'],
+  metrics:[M('Выработка','изд./чел. в смену',1.2,1.5,'up',1),M('Незавершённое производство','изд.',340,120,'down'),M('Время выполнения заказа','ч',72,43,'down')],
+  files:[{name:'Отчёт по проекту.pdf'}],history:[]},
+ {id:'c3',title:'Механообработка корпусных деталей',industry:'ОПК',company:'—',confidential:true,
+  flow:'Механообработка корпусных деталей',year:2024,image:'',status:'published',author:'Иванов И. (РП)',updated:'20.12.2024',
+  result:'Выросла выработка, сократилось время переналадки. Уровень брака требует дополнительной работы.',
+  activities:['Анализ загрузки оборудования','Стандартизация переналадки','Визуальный менеджмент на участке'],
+  tools:['SMED','Визуальный менеджмент'],
+  metrics:[M('Выработка','дет./чел. в смену',3.1,3.8,'up',1),M('Время переналадки','мин',95,40,'down'),M('Уровень брака','%',4.2,5,'down')],
+  files:[],history:[]},
+ {id:'c4',title:'Линия фасовки молочной продукции',industry:'Пищевая промышленность',company:'Молочный комбинат',confidential:false,
+  flow:'Фасовка и упаковка',year:2025,image:'placeholder',status:'published',author:'Петрова А. (РП)',updated:'02.06.2025',
+  result:'Повышена общая эффективность оборудования линии фасовки.',
+  activities:['Внедрение TPM на линии фасовки','Сокращение времени мойки и переналадки','Ежесменный анализ потерь'],
+  tools:['TPM','SMED','Почасовой анализ'],
+  metrics:[M('OEE линии','%',61,74,'up',1),M('Время переналадки','мин',50,22,'down')],
+  files:[{name:'Чек-лист TPM.xlsx'}],history:[]},
+ {id:'c5',title:'Участок раскроя плитных материалов',industry:'Деревообработка',company:'Мебельная фабрика',confidential:false,
+  flow:'Раскрой ЛДСП',year:2025,image:'placeholder',status:'review',author:'Сидоров К. (РП)',updated:'17.11.2026',
+  result:'Снижены отходы раскроя и время ожидания заготовок.',
+  activities:['Оптимизация карт раскроя','Буфер заготовок по канбан'],tools:['Канбан'],
+  metrics:[M('Выработка','м²/чел. в смену',38,45,'up',1),M('Отходы раскроя','%',14,140,'down')],
+  files:[],history:[{t:'17.11.2026',who:'Автор',text:'Отправлено на модерацию'}]},
+ {id:'c6',title:'Сборка насосного оборудования',industry:'Машиностроение',company:'Насосный завод',confidential:false,
+  flow:'Сборка насосных агрегатов',year:2025,image:'',status:'rework',author:ME,updated:'15.11.2026',
+  comment:'Добавьте фото потока и проверьте единицы измерения у выработки.',
+  result:'Сокращено время сборки агрегата.',activities:['Балансировка операций сборки','Стандартизированная работа'],tools:['Стандартизированная работа'],
+  metrics:[M('Выработка','агр./смену',12,15,'up',1),M('Время сборки','мин',160,118,'down')],
+  files:[],history:[{t:'15.11.2026',who:'Администратор',text:'Возвращено на доработку'}]}
+]};}
+
+/* ================== состояние ================== */
+let S=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return seed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ================== утилиты ================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return NaN;return parseFloat(String(v).replace(/\s/g,'').replace(',','.'));};
+const fmtNum=n=>Number(num(n)).toLocaleString('ru-RU',{maximumFractionDigits:3});
+const fmtPct=p=>(p>0?'+':'')+p.toFixed(1).replace('.',',')+'%';
+const fmtMult=k=>k.toFixed(2).replace('.',',');
+const now=()=>new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
+const byId=id=>S.cards.find(c=>c.id===id);
+const opt=(ph,arr,val)=>`<option value="">${esc(ph)}</option>`+arr.map(x=>`<option value="${esc(x)}" ${String(x)===String(val)?'selected':''}>${esc(x)}</option>`).join('');
+const stBadge=s=>`<span class="st st-${s}">${STATUS[s]}</span>`;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3200);}
+
+/* ======== ключевая логика: расчёт показателей ========
+   Пользователь вводит только «было» и «стало».
+   Процент, множитель и цвет считаются автоматически.
+   Цвет зависит от направления показателя (что лучше), а не от знака. */
+function calc(m){
+  const b=num(m.before),a=num(m.after);
+  if(!isFinite(b)||!isFinite(a)||b===0)return{ok:false};
+  const pct=(a-b)/b*100, same=a===b;
+  const good=m.dir==='up'?a>b:a<b;
+  const mult=m.dir==='up'?a/b:b/a;  // во сколько раз стало лучше
+  return{ok:true,pct,good,same,mult};
+}
+function warn(m){
+  if(m.before===''||m.after===''||m.before==null||m.after==null)return'';
+  const b=num(m.before),a=num(m.after);
+  if(!isFinite(b)||!isFinite(a))return'не число';
+  if(b===0)return'«было» = 0, процент не считается';
+  if(b<0||a<0)return'отрицательное значение?';
+  const p=Math.abs((a-b)/b*100);
+  if(p>100)return'изменение больше 100% — проверьте единицы';
+  return'';
+}
+const cls=r=>!r.ok||r.same?'neu':r.good?'good':'bad';
+const keyMetric=c=>(c.metrics||[]).find(m=>m.key&&calc(m).ok)||(c.metrics||[]).find(m=>m.dir==='up'&&calc(m).ok);
+function keyMult(c){const m=keyMetric(c);return m?calc(m).mult:null;}
+const chip=m=>{const r=calc(m);return`<span class="chip ${cls(r)}">${esc(m.name)} ${r.ok?fmtPct(r.pct):'—'}</span>`;};
+
+const FACTORY='<svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="#7d93ba" stroke-width="2"><path d="M2 32V14l10 6v-6l10 6v-6l10 6V4h8v28z"/><path d="M8 26h4M18 26h4M28 26h4"/></svg>';
+function imgBlock(c,k){
+  if(c.image&&c.image.startsWith('data:'))return`<div class="${k} photo" style="background-image:url('${c.image}')"></div>`;
+  if(c.confidential)return`<div class="${k} noimg">🔒 Фото не предоставляется</div>`;
+  if(c.image==='placeholder')return`<div class="${k} ph">${FACTORY}<span>фото потока</span></div>`;
+  return`<div class="${k} noimg">Без фото</div>`;
+}
+
+/* ================== слайд в шаблоне ================== */
+function sMetric(m){
+  const r=calc(m),u=m.unit?', '+esc(m.unit):'';
+  if(!r.ok)return`<div class="s-m"><div class="s-mn">${esc(m.name||'Показатель')}${u}</div><div class="s-na">нет данных</div></div>`;
+  const b=Math.abs(num(m.before)),a=Math.abs(num(m.after)),mx=Math.max(b,a)||1;
+  const hb=Math.max(6,b/mx*78),ha=Math.max(6,a/mx*78);
+  return`<div class="s-m"><div class="s-mn"><span class="arr ${cls(r)}">${r.pct>=0?'▲':'▼'}</span> ${esc(m.name)}${u}</div>
+  <div class="s-bars"><div class="bar"><div class="bv">${fmtNum(m.before)}</div><div class="b b0" style="height:${hb}%"></div><div class="bl">Было</div></div>
+  <div class="pct ${cls(r)}">${fmtPct(r.pct)}</div>
+  <div class="bar"><div class="bv">${fmtNum(m.after)}</div><div class="b b1" style="height:${ha}%"></div><div class="bl">Стало</div></div></div></div>`;
+}
+function slideHTML(c){
+  const km=keyMult(c);
+  return`<div class="slide"><div class="s-in">
+  <div class="s-head"><span>Примеры вскрытия резервов производительности</span><span class="s-logo">БП</span></div>
+  <div class="s-meta"><div><b>Отрасль</b>${esc(c.industry||'—')}</div><div><b>Пилотный поток</b>${esc(c.flow||'—')}</div></div>
+  <div class="s-body">
+   <div class="s-col"><h5>Основной результат</h5><p>${esc(c.result||'')}</p>${imgBlock(c,'s-img')}${km?`<div class="s-mult">X ${fmtMult(km)}</div>`:''}</div>
+   <div class="s-col"><h5>Основные мероприятия</h5><ol>${(c.activities||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
+   <div class="s-col"><h5>Показатели пилотного потока</h5>${(c.metrics||[]).slice(0,3).map(sMetric).join('')}</div>
+  </div>
+  <div class="s-foot">${c.confidential?'Данные обезличены по требованию предприятия':esc(c.company||'')}${c.year?' · '+esc(c.year):''}</div>
+  </div></div>`;
+}
+
+/* ================== экспорт PPTX ================== */
+async function exportPptx(cards,fileName){
+  if(!cards.length)return toast('Нет карточек для выгрузки');
+  if(!window.PptxGenJS)return toast('Библиотека PptxGenJS не загрузилась (нет доступа к CDN). Используйте «Печать / PDF». В рабочей версии PPTX собирает сервер.');
+  const p=new PptxGenJS();p.layout='LAYOUT_WIDE';p.title='Портфель лучших практик';
+  const NAVY='0B2A5B',BLUE='1F5FBF',G='1E9E5A',R='D23C3C',GR='8A94A6',F='Arial';
+  for(const c of cards){
+    const s=p.addSlide();
+    s.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:0.75,fill:{color:NAVY},line:{color:NAVY}});
+    s.addText('Примеры вскрытия резервов производительности',{x:0.4,y:0.1,w:10.5,h:0.55,fontFace:F,fontSize:20,bold:true,color:'FFFFFF'});
+    s.addText('БП',{x:11.5,y:0.1,w:1.45,h:0.55,fontFace:F,fontSize:18,bold:true,color:'FFFFFF',align:'right'});
+    s.addText([{text:'Отрасль: ',options:{bold:true,color:BLUE}},{text:c.industry||'—'}],{x:0.4,y:0.88,w:12.5,h:0.35,fontFace:F,fontSize:12,color:'333333'});
+    s.addText([{text:'Пилотный поток: ',options:{bold:true,color:BLUE}},{text:c.flow||'—'}],{x:0.4,y:1.22,w:12.5,h:0.35,fontFace:F,fontSize:12,color:'333333'});
+    s.addShape(p.ShapeType.line,{x:0.4,y:1.66,w:12.5,h:0,line:{color:'C9D3E3',width:1}});
+    [['Основной результат',0.4],['Основные мероприятия',4.55],['Показатели пилотного потока',8.9]].forEach(([t,x])=>s.addText(t,{x,y:1.78,w:4.1,h:0.35,fontFace:F,fontSize:13,bold:true,color:NAVY}));
+    s.addText(c.result||'',{x:0.4,y:2.15,w:3.9,h:1.1,fontFace:F,fontSize:11,color:'333333',valign:'top'});
+    if(c.image&&c.image.startsWith('data:'))s.addImage({data:c.image,x:0.4,y:3.35,w:3.9,h:2.3,sizing:{type:'cover',w:3.9,h:2.3}});
+    else{s.addShape(p.ShapeType.rect,{x:0.4,y:3.35,w:3.9,h:2.3,fill:{color:'EEF3FB'},line:{color:'C9D3E3'}});
+      s.addText(c.confidential?'Фото не предоставляется':'Фото потока',{x:0.4,y:3.35,w:3.9,h:2.3,align:'center',valign:'middle',fontSize:12,color:GR,fontFace:F});}
+    const km=keyMult(c);if(km)s.addText('X '+fmtMult(km),{x:0.4,y:5.8,w:3.9,h:0.8,fontFace:F,fontSize:30,bold:true,color:BLUE});
+    const acts=(c.activities||[]).map(a=>({text:a,options:{bullet:{type:'number'},breakLine:true}}));
+    if(acts.length)s.addText(acts,{x:4.55,y:2.15,w:4.1,h:4.6,fontFace:F,fontSize:11,color:'333333',valign:'top',paraSpaceAfter:4});
+    (c.metrics||[]).slice(0,3).forEach((m,i)=>{
+      const r=calc(m),y=2.2+i*1.55,col=!r.ok||r.same?GR:(r.good?G:R);
+      s.addText(`${m.name}${m.unit?', '+m.unit:''}`,{x:8.9,y,w:4.1,h:0.3,fontFace:F,fontSize:11,bold:true,color:'333333'});
+      if(!r.ok)return;
+      const b=Math.abs(num(m.before)),a=Math.abs(num(m.after)),mx=Math.max(b,a)||1,H=0.6,base=y+1.25;
+      const hb=Math.max(0.05,b/mx*H),ha=Math.max(0.05,a/mx*H);
+      s.addShape(p.ShapeType.rect,{x:9.0,y:base-hb,w:0.9,h:hb,fill:{color:'B8C2D3'},line:{color:'B8C2D3'}});
+      s.addShape(p.ShapeType.rect,{x:11.3,y:base-ha,w:0.9,h:ha,fill:{color:BLUE},line:{color:BLUE}});
+      s.addText(fmtNum(m.before),{x:8.8,y:base-hb-0.25,w:1.3,h:0.22,fontSize:9,align:'center',fontFace:F});
+      s.addText(fmtNum(m.after),{x:11.1,y:base-ha-0.25,w:1.3,h:0.22,fontSize:9,align:'center',fontFace:F});
+      s.addText('Было',{x:8.8,y:base+0.02,w:1.3,h:0.2,fontSize:9,align:'center',color:GR,fontFace:F});
+      s.addText('Стало',{x:11.1,y:base+0.02,w:1.3,h:0.2,fontSize:9,align:'center',color:GR,fontFace:F});
+      s.addText(fmtPct(r.pct),{x:9.95,y:base-0.5,w:1.3,h:0.35,fontSize:13,bold:true,align:'center',color:col,fontFace:F});
+    });
+    s.addText((c.confidential?'Данные обезличены':(c.company||''))+(c.year?' · '+c.year:''),{x:0.4,y:7.0,w:8,h:0.3,fontSize:9,color:GR,fontFace:F});
+  }
+  try{await p.writeFile({fileName:fileName||'Портфель_лучших_практик.pptx'});toast('PPTX сформирован');}
+  catch(e){toast('Браузер не дал скачать файл: '+e.message);}
+}
+function printCards(cards){
+  $('#printArea').innerHTML=cards.map(c=>`<div class="pslide">${slideHTML(c)}</div>`).join('');
+  setTimeout(()=>{try{window.print();}catch(e){toast('Печать недоступна в этом окне');}},150);
+}
+
+/* ================== рендер ================== */
+function render(){
+  $('#role').value=S.role;
+  const tabs=TABS.filter(t=>t.roles.includes(S.role));
+  if(!tabs.find(t=>t.id===S.tab))S.tab='catalog';
+  const rev=S.cards.filter(c=>c.status==='review').length, pend=S.partners.filter(p=>p.status==='pending').length;
+  $('#tabs').innerHTML=tabs.map(t=>{
+    let n=t.name;if(t.id==='edit'&&S.draft&&S.draft.id)n='Редактирование';
+    const cnt=t.id==='moder'&&rev?`<span class="cnt">${rev}</span>`:t.id==='partners'&&pend?`<span class="cnt">${pend}</span>`:'';
+    return`<button class="tab ${t.id===S.tab?'on':''}" data-tab="${t.id}">${n}${cnt}</button>`;}).join('');
+  const v=$('#view');
+  ({catalog:viewCatalog,mine:viewMine,edit:viewEdit,moder:viewModer,partners:viewPartners,portfolio:viewPortfolio,rights:viewRights})[S.tab](v);
+  save();
+}
+
+/* ---- Каталог ---- */
+function viewCatalog(v){
+  const f=S.f, pub=S.cards.filter(c=>c.status==='published');
+  const ms=pub.map(keyMult).filter(Boolean), avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length-1)*100:0;
+  v.innerHTML=`<section class="hero"><div><h1>Лучшие практики повышения производительности</h1>
+   <p>Проверенные решения предприятия и партнёров. Посмотрите, что сделали другие, и возьмите себе.${S.role==='guest'?' Подробности и материалы доступны партнёрам.':''}</p></div>
+   <div class="stats"><div class="stat"><b>${pub.length}</b><span>практик</span></div><div class="stat"><b>${new Set(pub.map(c=>c.industry)).size}</b><span>отраслей</span></div><div class="stat"><b>+${avg.toFixed(0)}%</b><span>средний рост выработки</span></div></div></section>
+   <div class="toolbar"><input id="q" placeholder="Поиск: процесс, отрасль, инструмент…" value="${esc(f.q)}">
+   <select id="fi">${opt('Все отрасли',INDUSTRIES,f.ind)}</select><select id="ft">${opt('Все инструменты',TOOLS,f.tool)}</select><span class="muted" id="cnt"></span></div>
+   <div class="grid" id="grid"></div>`;
+  const draw=()=>{
+    const q=f.q.trim().toLowerCase();
+    const list=pub.filter(c=>(!f.ind||c.industry===f.ind)&&(!f.tool||c.tools.includes(f.tool))&&
+      (!q||[c.title,c.flow,c.industry,c.result,...c.tools,...c.metrics.map(m=>m.name)].join(' ').toLowerCase().includes(q)));
+    $('#grid').innerHTML=list.map(tile).join('')||'<p class="empty">Ничего не найдено</p>';
+    $('#cnt').textContent=list.length+' из '+pub.length;
+  };
+  $('#q').oninput=e=>{f.q=e.target.value;draw();save();};
+  $('#fi').onchange=e=>{f.ind=e.target.value;draw();save();};
+  $('#ft').onchange=e=>{f.tool=e.target.value;draw();save();};
+  draw();
+}
+function tile(c){
+  const km=keyMult(c),km_m=keyMetric(c);
+  return`<article class="tile" data-open="${c.id}">${imgBlock(c,'thumb')}<div class="tb">
+   <div><span class="badge">${esc(c.industry)}</span>${c.confidential?'<span class="badge conf">Конфиденциально</span>':''}</div>
+   <h3>${esc(c.title)}</h3><p class="flow">${esc(c.flow)}</p>
+   <div class="chips">${c.metrics.slice(0,3).map(chip).join('')}</div>
+   ${km?`<div class="mult">×${fmtMult(km)} <small>${esc(km_m.name.toLowerCase())}</small></div>`:''}</div></article>`;
+}
+
+/* ---- Карточка (модальное окно) ---- */
+function openCard(id,mode){
+  const c=byId(id);if(!c)return;
+  const own=c.author===ME, staff=S.role==='admin'||(S.role==='author'&&own), canClosed=S.role!=='guest';
+  let h=`<div class="mhead"><div><span class="badge">${esc(c.industry)}</span>${c.confidential?'<span class="badge conf">Конфиденциально</span>':''} ${staff?stBadge(c.status):''}</div>
+   <h2>${esc(c.title)}</h2>
+   <div class="seg"><button data-mode="card" data-id="${c.id}" class="${mode!=='slide'?'on':''}">Карточка</button><button data-mode="slide" data-id="${c.id}" class="${mode==='slide'?'on':''}">Слайд для презентации</button></div></div>`;
+  if(mode==='slide'){
+    h+=`${slideHTML(c)}<div class="actions"><button class="btn" data-act="pptx" data-id="${c.id}">Скачать PPTX</button><button class="btn ghost" data-act="print" data-id="${c.id}">Печать / PDF</button></div>
+     <p class="hint">Слайд собирается из карточки автоматически: тот же шаблон, что сейчас делают вручную.</p>`;
+  }else{
+    h+=`<div class="detail"><div>${imgBlock(c,'dimg')}</div><div><dl>
+      <dt>Отрасль</dt><dd>${esc(c.industry)}</dd><dt>Пилотный поток</dt><dd>${esc(c.flow)}</dd>
+      <dt>Год</dt><dd>${esc(c.year)}</dd><dt>Основной результат</dt><dd>${esc(c.result)}</dd></dl></div></div>
+      <h3>Показатели пилотного потока</h3>
+      <table class="tbl"><thead><tr><th>Показатель</th><th>Ед.</th><th>Было</th><th>Стало</th><th>Изменение</th><th>Эффект</th></tr></thead><tbody>
+      ${c.metrics.map(m=>{const r=calc(m);return`<tr><td>${esc(m.name)} <small class="muted">${m.dir==='up'?'↑ больше — лучше':'↓ меньше — лучше'}</small></td><td>${esc(m.unit)}</td><td>${fmtNum(m.before)}</td><td>${fmtNum(m.after)}</td><td>${r.ok?`<span class="chip ${cls(r)}">${fmtPct(r.pct)}</span>`:'—'}</td><td>${r.ok?'×'+fmtMult(r.mult):''}</td></tr>`;}).join('')}
+      </tbody></table>`;
+    if(!canClosed){
+      h+=`<div class="lock">🔒 <b>Мероприятия, материалы и данные о предприятии доступны партнёрам</b><br><span class="muted">Зарегистрируйтесь — администратор подтвердит доступ.</span><div class="actions" style="justify-content:center"><button class="btn" data-act="partnerForm">Стать партнёром</button></div></div>`;
+    }else{
+      h+=`<div class="closed"><div class="two"><div><h3>Основные мероприятия</h3><ol>${c.activities.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>
+        <h3>Инструменты</h3><div class="chips">${c.tools.map(t=>`<span class="badge">${esc(t)}</span>`).join('')||'—'}</div></div>
+        <div><h3>Предприятие</h3><p>${c.confidential?'<span class="muted">Скрыто по требованию предприятия</span>':esc(c.company)}</p>
+        <h3>Материалы</h3><div class="files">${c.files.map(f=>`<div class="file">📄 ${esc(f.name)} <button class="link" data-act="dl" data-name="${esc(f.name)}">скачать</button></div>`).join('')||'<span class="muted">Нет файлов</span>'}</div></div></div></div>`;
+    }
+    if(staff){
+      h+=`<div class="actions">${S.role==='admin'||['draft','rework','published'].includes(c.status)?`<button class="btn ghost" data-act="edit" data-id="${c.id}">Редактировать</button>`:''}
+       ${S.role==='admin'&&c.status==='review'?`<button class="btn" data-act="approve" data-id="${c.id}">Опубликовать</button>`:''}</div>
+       ${c.comment&&c.status==='rework'?`<div class="note warn"><b>Комментарий модератора:</b> ${esc(c.comment)}</div>`:''}
+       ${c.history&&c.history.length?`<h3>История</h3><ul class="hist">${c.history.map(x=>`<li>${esc(x.t)} · ${esc(x.who)}: ${esc(x.text)}</li>`).join('')}</ul>`:''}`;
+    }
+  }
+  showModal(h);
+}
+function showModal(h){$('#modalBody').innerHTML=h;$('#modal').classList.remove('hidden');}
+function closeModal(){$('#modal').classList.add('hidden');}
+
+/* ---- Мои карточки ---- */
+function viewMine(v){
+  const list=S.cards.filter(c=>c.author===ME);
+  v.innerHTML=`<div class="pagehead"><div><h2>Мои карточки</h2><span class="muted">Черновик → на модерации → опубликовано (или на доработку)</span></div><button class="btn" data-act="new">+ Новая карточка</button></div>
+  <div class="panel"><table class="tbl"><thead><tr><th>Практика</th><th>Отрасль</th><th>Статус</th><th>Обновлено</th><th></th></tr></thead><tbody>
+  ${list.map(c=>`<tr><td><a href="#" data-open="${c.id}">${esc(c.title)}</a>${c.status==='rework'&&c.comment?`<div class="cm">💬 ${esc(c.comment)}</div>`:''}</td>
+   <td>${esc(c.industry)}</td><td>${stBadge(c.status)}</td><td>${esc(c.updated||'')}</td>
+   <td class="nowrap"><button class="btn sm ghost" data-act="edit" data-id="${c.id}">Изменить</button>
+   ${['draft','rework'].includes(c.status)?` <button class="btn sm" data-act="send" data-id="${c.id}">На модерацию</button>`:''}
+   ${c.status==='draft'?` <button class="link" data-act="del" data-id="${c.id}">удалить</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Пока нет карточек</td></tr>'}
+  </tbody></table></div>`;
+}
+
+/* ---- Редактор карточки ---- */
+function blank(){return{id:null,title:'',industry:'',company:'',confidential:false,flow:'',year:2026,result:'',activities:[],tools:[],image:'',files:[],
+  metrics:[M('Выработка','шт./чел. в смену','','','up',1),M('Запасы в потоке','шт.','','','down'),M('Время протекания процесса','мин','','','down')],status:'draft',history:[]};}
+function viewEdit(v){
+  if(!S.draft)S.draft=blank();
+  const d=S.draft;
+  v.innerHTML=`<div class="editor"><div class="panel">
+   <h2>${d.id?'Редактирование карточки':'Новая карточка практики'}</h2>
+   ${d.status==='rework'&&d.comment?`<div class="note warn"><b>Комментарий модератора:</b> ${esc(d.comment)}</div>`:''}
+   <div class="fg"><label>Название практики *</label><input data-k="title" value="${esc(d.title)}" placeholder="Например: Оптимизация потока сборки насосов"></div>
+   <div class="row2"><div class="fg"><label>Отрасль *</label><select data-k="industry">${opt('— выберите —',INDUSTRIES,d.industry)}</select></div>
+    <div class="fg"><label>Год реализации</label><input type="number" data-k="year" value="${esc(d.year)}"></div></div>
+   <div class="fg"><label>Пилотный поток *</label><input data-k="flow" value="${esc(d.flow)}" placeholder="Какой процесс оптимизировали"></div>
+   <div class="row2"><div class="fg"><label>Предприятие <small>видят только партнёры</small></label><input data-k="company" value="${esc(d.company)}"></div>
+    <div class="fg chk"><label><input type="checkbox" data-k="confidential" ${d.confidential?'checked':''}> Конфиденциально (ОПК): скрыть предприятие и фото</label></div></div>
+   <div class="fg"><label>Основной результат *</label><textarea data-k="result" rows="2">${esc(d.result)}</textarea></div>
+   <div class="fg"><label>Основные мероприятия * <small>по одному на строку</small></label><textarea data-k="activities" rows="4">${esc(d.activities.join('\n'))}</textarea></div>
+   <div class="fg"><label>Инструменты бережливого производства</label><div class="tools">${TOOLS.map(t=>`<label class="tchk"><input type="checkbox" data-tool="${esc(t)}" ${d.tools.includes(t)?'checked':''}>${esc(t)}</label>`).join('')}</div></div>
+   <h3>Показатели пилотного потока *</h3>
+   <p class="hint">Введите только «было» и «стало» — процент, множитель и цвет посчитаются сами. Зелёный/красный зависит от того, что лучше для показателя (снижение запасов — это хорошо), а не от знака. На слайд попадают первые 3. ● — ключевой показатель, из него берётся «X» на слайде.</p>
+   <div id="mrows"></div><button type="button" class="btn ghost sm" id="addm">+ Показатель</button>
+   <h3>Фото и материалы</h3>
+   <div class="row2"><div class="fg"><label>Фото потока <small>необязательно</small></label><input type="file" accept="image/*" id="img">
+     ${d.image&&d.image.startsWith('data:')?'<button type="button" class="link" id="rmimg">убрать фото</button>':''}</div>
+    <div class="fg"><label>Файлы для партнёров <small>закрытая часть</small></label><input type="file" multiple id="files"><div class="files" id="flist"></div></div></div>
+   <div id="errs"></div>
+   <div class="actions"><button class="btn" id="sendrev">Отправить на модерацию</button><button class="btn ghost" id="savedr">Сохранить черновик</button><button class="btn ghost" id="cancel">Отмена</button></div>
+  </div>
+  <aside class="panel sticky"><h3 style="margin-top:0">Так будет выглядеть слайд</h3><div id="pv"></div><p class="hint" style="margin-top:10px">Обновляется на лету. Этот же слайд выгружается в PPTX.</p></aside></div>`;
+
+  const pv=()=>{$('#pv').innerHTML=slideHTML(d);save();};
+  const onField=el=>{const k=el.dataset.k;
+    if(k==='confidential')d[k]=el.checked;
+    else if(k==='activities')d[k]=el.value.split('\n').map(s=>s.trim()).filter(Boolean);
+    else d[k]=el.value; pv();};
+  v.querySelectorAll('[data-k]').forEach(el=>{el.addEventListener('input',()=>onField(el));el.addEventListener('change',()=>onField(el));});
+  v.querySelectorAll('[data-tool]').forEach(el=>el.addEventListener('change',()=>{
+    const t=el.dataset.tool;d.tools=el.checked?[...new Set([...d.tools,t])]:d.tools.filter(x=>x!==t);save();}));
+
+  const calcCell=i=>{const m=d.metrics[i],el=$('#mc'+i);if(!el)return;const r=calc(m),w=warn(m);
+    el.innerHTML=r.ok?`<span class="chip ${cls(r)}">${fmtPct(r.pct)}</span> <small>×${fmtMult(r.mult)}</small>${w?`<div class="w">⚠ ${esc(w)}</div>`:''}`:`<small class="muted">${esc(w||'введите числа')}</small>`;};
+  const drawM=()=>{
+    $('#mrows').innerHTML=`<table class="mt"><thead><tr><th>Показатель</th><th>Ед.</th><th>Было</th><th>Стало</th><th>Что лучше</th><th title="Ключевой">●</th><th>Расчёт</th><th></th></tr></thead><tbody>
+    ${d.metrics.map((m,i)=>`<tr data-i="${i}"><td><input data-f="name" value="${esc(m.name)}"></td><td><input data-f="unit" class="s" value="${esc(m.unit)}"></td>
+     <td><input data-f="before" class="n" inputmode="decimal" value="${esc(m.before)}"></td><td><input data-f="after" class="n" inputmode="decimal" value="${esc(m.after)}"></td>
+     <td><select data-f="dir"><option value="up" ${m.dir==='up'?'selected':''}>↑ больше</option><option value="down" ${m.dir==='down'?'selected':''}>↓ меньше</option></select></td>
+     <td><input type="radio" name="keym" data-f="key" ${m.key?'checked':''}></td><td class="calc" id="mc${i}"></td><td><button type="button" class="link" data-rm="${i}">✕</button></td></tr>`).join('')}
+    </tbody></table>`;
+    d.metrics.forEach((_,i)=>calcCell(i));};
+  const onM=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const i=+tr.dataset.i,f=e.target.dataset.f;if(!f)return;
+    if(f==='key')d.metrics.forEach((m,j)=>m.key=j===i);else d.metrics[i][f]=e.target.value;calcCell(i);pv();};
+  $('#mrows').addEventListener('input',onM);$('#mrows').addEventListener('change',onM);
+  $('#mrows').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){d.metrics.splice(+b.dataset.rm,1);drawM();pv();}});
+  $('#addm').onclick=()=>{if(d.metrics.length>=6)return toast('Не больше 6 показателей');d.metrics.push(M('','','','','up'));drawM();};
+
+  const drawF=()=>{$('#flist').innerHTML=d.files.map((f,i)=>`<div class="file">📄 ${esc(f.name)} <button type="button" class="link" data-rf="${i}">✕</button></div>`).join('');};
+  $('#flist').onclick=e=>{const b=e.target.closest('[data-rf]');if(b){d.files.splice(+b.dataset.rf,1);drawF();save();}};
+  $('#files').onchange=e=>{[...e.target.files].forEach(f=>d.files.push({name:f.name,size:f.size}));e.target.value='';drawF();save();};
+  $('#img').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+    rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+      cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      d.image=cv.toDataURL('image/jpeg',0.8);render();};im.src=rd.result;};rd.readAsDataURL(f);};
+  if($('#rmimg'))$('#rmimg').onclick=()=>{d.image='';render();};
+  $('#sendrev').onclick=()=>saveCard(true);$('#savedr').onclick=()=>saveCard(false);
+  $('#cancel').onclick=()=>{S.draft=null;S.tab=S.role==='admin'?'moder':'mine';render();};
+  drawM();drawF();pv();
+}
+function validate(d){
+  const e=[];
+  if(!String(d.title).trim())e.push('название');if(!d.industry)e.push('отрасль');
+  if(!String(d.flow).trim())e.push('пилотный поток');if(!String(d.result).trim())e.push('основной результат');
+  if(!d.activities.length)e.push('хотя бы одно мероприятие');
+  if(!d.metrics.some(m=>calc(m).ok))e.push('хотя бы один показатель с «было» и «стало»');
+  d.metrics.forEach((m,i)=>{if((m.before!==''||m.after!=='')&&!calc(m).ok)e.push(`показатель ${i+1}: проверьте числа`);});
+  return e;
+}
+function saveCard(toReview){
+  const d=S.draft;
+  d.metrics=d.metrics.filter(m=>m.name||m.before!==''||m.after!=='');
+  if(toReview){const e=validate(d);if(e.length){$('#errs').innerHTML=`<div class="note err"><b>Не заполнено:</b> ${e.map(esc).join(', ')}</div>`;return;}}
+  else if(!String(d.title).trim()){$('#errs').innerHTML='<div class="note err">Укажите хотя бы название</div>';return;}
+  const c=JSON.parse(JSON.stringify(d));
+  if(!c.id){c.id='c'+(++S.seq);c.author=S.role==='admin'?'Администратор':ME;c.history=[];}
+  c.status=toReview?'review':(c.status==='rework'?'rework':'draft');
+  c.updated=now();c.history=c.history||[];c.history.push({t:now(),who:ROLES[S.role],text:toReview?'Отправлено на модерацию':'Сохранён черновик'});
+  const i=S.cards.findIndex(x=>x.id===c.id);if(i>=0)S.cards[i]=c;else S.cards.unshift(c);
+  S.draft=null;S.tab=S.role==='admin'?'moder':'mine';
+  toast(toReview?'Отправлено администратору на проверку':'Черновик сохранён');render();
+}
+
+/* ---- Модерация ---- */
+function autoCheck(c){
+  const ws=c.metrics.map(warn).filter(Boolean), errs=validate(c);
+  return[
+   {ok:!errs.length,t:errs.length?'Не заполнено: '+errs.join(', '):'Обязательные поля заполнены'},
+   {ok:!ws.length,t:ws.length?'Подозрительные показатели: '+ws.join('; '):'Показатели выглядят корректно'},
+   {ok:!!(c.image||c.confidential),t:c.image?'Есть фото потока':c.confidential?'Без фото (конфиденциально)':'Нет фото: слайд будет менее наглядным'}];
+}
+function viewModer(v){
+  const q=S.cards.filter(c=>c.status==='review');
+  v.innerHTML=`<div class="pagehead"><div><h2>Модерация</h2><span class="muted">${q.length} в очереди · система заранее подсвечивает ошибки в цифрах</span></div></div>
+  ${q.map(c=>`<div class="panel mod"><div class="modh"><div><span class="badge">${esc(c.industry)}</span><h3><a href="#" data-open="${c.id}">${esc(c.title)}</a></h3>
+    <div class="muted">Автор: ${esc(c.author)} · ${esc(c.updated||'')}</div></div><div class="chips">${c.metrics.map(chip).join('')}</div></div>
+    <div class="checks">${autoCheck(c).map(x=>`<div class="ck ${x.ok?'ok':'bad'}">${x.ok?'✓':'⚠'} ${esc(x.t)}</div>`).join('')}</div>
+    <div class="modact"><textarea id="cm-${c.id}" rows="2" placeholder="Комментарий автору (обязателен при возврате)"></textarea>
+    <div class="nowrap"><button class="btn" data-act="approve" data-id="${c.id}">Опубликовать</button> <button class="btn ghost" data-act="return" data-id="${c.id}">На доработку</button></div></div></div>`).join('')||'<div class="panel empty">Очередь пуста 🎉</div>'}
+  <h3>Все карточки</h3><div class="panel"><table class="tbl"><thead><tr><th>Практика</th><th>Автор</th><th>Статус</th><th>Обновлено</th></tr></thead><tbody>
+  ${S.cards.map(c=>`<tr><td><a href="#" data-open="${c.id}">${esc(c.title)}</a></td><td>${esc(c.author)}</td><td>${stBadge(c.status)}</td><td>${esc(c.updated||'')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function setStatus(c,st,text){c.status=st;c.updated=now();c.history=c.history||[];c.history.push({t:now(),who:ROLES[S.role],text});save();}
+
+/* ---- Партнёры ---- */
+function viewPartners(v){
+  v.innerHTML=`<div class="pagehead"><div><h2>Партнёры (авторизованные гости)</h2><span class="muted">Предприятия, которые видят закрытую часть: мероприятия, материалы, контакты</span></div></div>
+  <div class="panel"><table class="tbl"><thead><tr><th>Организация</th><th>ИНН</th><th>Почта</th><th>Дата</th><th>Статус</th><th></th></tr></thead><tbody>
+  ${S.partners.map((p,i)=>`<tr><td>${esc(p.org)}</td><td>${esc(p.inn)}</td><td>${esc(p.email)}</td><td>${esc(p.date)}</td>
+   <td>${p.status==='approved'?'<span class="st st-published">Доступ открыт</span>':p.status==='pending'?'<span class="st st-review">Ждёт подтверждения</span>':'<span class="st st-rework">Отклонено</span>'}</td>
+   <td class="nowrap">${p.status==='pending'?`<button class="btn sm" data-act="papprove" data-i="${i}">Подтвердить</button> <button class="link" data-act="preject" data-i="${i}">отклонить</button>`:''}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function partnerForm(){
+  showModal(`<h2>Заявка на доступ партнёра</h2><p class="muted">После подтверждения администратором откроются мероприятия, материалы и данные о предприятиях.</p>
+  <div class="pf"><div class="fg"><label>Организация *</label><input id="p-org"></div><div class="fg"><label>ИНН</label><input id="p-inn"></div>
+  <div class="fg"><label>Рабочая почта * <small>будет логином</small></label><input id="p-email" type="email"></div></div>
+  <div id="p-err"></div><div class="actions"><button class="btn" data-act="psend">Отправить заявку</button></div>
+  <p class="hint">Демо: пароль и подтверждение почты в прототипе не реализованы.</p>`);
+}
+
+/* ---- Портфель ---- */
+function portfolioList(){const pf=S.pf;return S.cards.filter(c=>c.status==='published'&&(!pf.ind||c.industry===pf.ind)&&(!pf.year||String(c.year)===pf.year));}
+function viewPortfolio(v){
+  const pf=S.pf,list=portfolioList(),years=[...new Set(S.cards.filter(c=>c.status==='published').map(c=>String(c.year)))].sort();
+  const n=list.filter(c=>pf.sel[c.id]!==false).length;
+  v.innerHTML=`<div class="pagehead"><div><h2>Сводный портфель</h2><span class="muted">Раз в квартал — одной кнопкой: каждая опубликованная карточка = слайд в едином шаблоне</span></div>
+   <div class="nowrap"><button class="btn" data-act="pptxAll">Скачать PPTX (${n})</button> <button class="btn ghost" data-act="printAll">Печать / PDF</button></div></div>
+   <div class="toolbar"><select id="pi">${opt('Все отрасли',INDUSTRIES,pf.ind)}</select><select id="py">${opt('Все годы',years,pf.year)}</select></div>
+   <div class="pgrid">${list.map(c=>`<label class="pcard"><input type="checkbox" data-sel="${c.id}" ${pf.sel[c.id]!==false?'checked':''}>${slideHTML(c)}<span>${esc(c.title)}</span></label>`).join('')||'<p class="empty">Нет опубликованных карточек</p>'}</div>`;
+  $('#pi').onchange=e=>{pf.ind=e.target.value;render();};$('#py').onchange=e=>{pf.year=e.target.value;render();};
+  v.querySelectorAll('[data-sel]').forEach(x=>x.onchange=()=>{pf.sel[x.dataset.sel]=x.checked;render();});
+}
+
+/* ---- Как устроено ---- */
+function viewRights(v){
+  const R=[['Каталог и открытая часть карточки','1111'],['Поиск и фильтры','1111'],['Мероприятия, материалы, данные о предприятии','0111'],['Скачивание файлов','0111'],
+   ['Создание и редактирование своих карточек','0011'],['Отправка на модерацию','0011'],['Согласование, возврат на доработку','0001'],['Выгрузка портфеля в PPTX','0011'],['Подтверждение партнёров, справочники','0001']];
+  v.innerHTML=`<div class="pagehead"><h2>Как устроен модуль</h2></div>
+  <div class="two"><div class="panel"><h3 style="margin-top:0">Матрица прав доступа</h3><table class="tbl matrix"><thead><tr><th>Действие</th><th>Гость</th><th>Партнёр</th><th>Автор</th><th>Админ</th></tr></thead><tbody>
+   ${R.map(([t,m])=>`<tr><td>${t}</td>${[...m].map(x=>x==='1'?'<td class="yes">✓</td>':'<td class="no">—</td>').join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="panel"><h3 style="margin-top:0">Жизненный цикл карточки</h3>
+   <div class="flowline">${stBadge('draft')}<span class="arrow">→</span>${stBadge('review')}<span class="arrow">→</span>${stBadge('published')}</div>
+   <div class="flowline"><span class="muted">или</span> ${stBadge('review')}<span class="arrow">→</span>${stBadge('rework')}<span class="arrow">→ автор исправляет →</span>${stBadge('review')}</div>
+   <h3>Что решает для заказчика</h3><ul>
+    <li>Проценты и «X» считаются автоматически, ошибок вида «140% вместо 14%» не будет</li>
+    <li>Цвет показателя зависит от смысла (снижение запасов — зелёное)</li>
+    <li>Квартальный сводный портфель собирается одной кнопкой</li>
+    <li>Предприятия-партнёры видят материалы, а не только слайды</li>
+    <li>Для ОПК: конфиденциальный режим без фото и названия</li></ul>
+   <h3>Рабочая версия (предложение)</h3><p class="muted" style="margin:0">Django + DRF и PostgreSQL (поиск на русском), React, python-pptx для выгрузки, Docker — встраивается в сайт заказчика или ставится на его сервер.</p></div></div>`;
+}
+
+/* ================== обработчики ================== */
+$('#role').onchange=e=>{S.role=e.target.value;closeModal();render();toast('Вы вошли как: '+ROLES[S.role]);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-open],[data-mode],[data-act]');if(!t)return;
+  if(t.tagName==='A')e.preventDefault();
+  if(t.dataset.tab){S.tab=t.dataset.tab;if(S.tab==='edit'&&!S.draft)S.draft=blank();render();window.scrollTo(0,0);return;}
+  if(t.dataset.open){openCard(t.dataset.open,'card');return;}
+  if(t.dataset.mode){openCard(t.dataset.id,t.dataset.mode);return;}
+  const a=t.dataset.act,c=t.dataset.id?byId(t.dataset.id):null;
+  switch(a){
+    case'close':closeModal();break;
+    case'pptx':exportPptx([c],(c.title||'практика').slice(0,40)+'.pptx');break;
+    case'print':printCards([c]);break;
+    case'pptxAll':exportPptx(portfolioList().filter(x=>S.pf.sel[x.id]!==false));break;
+    case'printAll':printCards(portfolioList().filter(x=>S.pf.sel[x.id]!==false));break;
+    case'dl':toast('Демо: «'+t.dataset.name+'» скачан');break;
+    case'new':S.draft=blank();S.tab='edit';render();break;
+    case'edit':S.draft=JSON.parse(JSON.stringify(c));S.tab='edit';closeModal();render();window.scrollTo(0,0);break;
+    case'send':{const er=validate(c);if(er.length){toast('Не заполнено: '+er.join(', '));S.draft=JSON.parse(JSON.stringify(c));S.tab='edit';render();break;}
+      setStatus(c,'review','Отправлено на модерацию');toast('Отправлено на модерацию');render();break;}
+    case'del':if(c){S.cards=S.cards.filter(x=>x!==c);toast('Черновик удалён');render();}break;
+    case'approve':setStatus(c,'published','Опубликовано');c.comment='';closeModal();toast('Опубликовано в каталоге');render();break;
+    case'return':{const ta=$('#cm-'+c.id),txt=ta?ta.value.trim():'';if(!txt){toast('Напишите комментарий автору');if(ta)ta.focus();break;}
+      c.comment=txt;setStatus(c,'rework','Возвращено на доработку: '+txt);toast('Возвращено автору');render();break;}
+    case'partnerForm':partnerForm();break;
+    case'psend':{const org=$('#p-org').value.trim(),em=$('#p-email').value.trim();
+      if(!org||!/.+@.+\..+/.test(em)){$('#p-err').innerHTML='<div class="note err">Укажите организацию и корректную почту</div>';break;}
+      S.partners.push({org,inn:$('#p-inn').value.trim(),email:em,status:'pending',date:now()});save();closeModal();
+      toast('Заявка отправлена. Демо: переключитесь на «Администратор» → «Партнёры»');break;}
+    case'papprove':S.partners[+t.dataset.i].status='approved';toast('Доступ партнёру открыт');render();break;
+    case'preject':S.partners[+t.dataset.i].status='rejected';render();break;
+    case'reset':S=seed();closeModal();render();toast('Демо-данные сброшены');break;
+  }
+});
+render();
+</script>
+</body>
+</html>
